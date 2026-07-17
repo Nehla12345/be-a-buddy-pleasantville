@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — Be A Buddy Program: Pleasantville</title>
+  <meta name="description" content="Sign up to be a buddy, or to receive a buddy, in Pleasantville. Provide your name, phone, and email to be matched." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ───── NAV ───── -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="Be A Buddy home">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="#fff" stroke="none"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.2" y1="5.2" x2="6.9" y2="6.9"/><line x1="17.1" y1="17.1" x2="18.8" y2="18.8"/><line x1="5.2" y1="18.8" x2="6.9" y2="17.1"/><line x1="17.1" y1="6.9" x2="18.8" y2="5.2"/></svg>
+        </span>
+        <span class="logo-text"><strong>Be A Buddy</strong><span>Pleasantville</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="learn.html">Why It Matters</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="signup.html" class="btn btn-primary active">Sign Up</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="learn.html">Why It Matters</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="signup.html" class="btn btn-primary">Sign Up</a>
+    </div>
+  </nav>
+
+  <!-- ───── BANNER ───── -->
+  <header class="banner">
+    <div class="container banner-inner">
+      <p class="breadcrumb">Sign Up</p>
+      <h1>Sign up</h1>
+      <p class="lead">Sign up to be a buddy, or to receive a buddy. Once matched, everyone receives their match's name and contact information by email.</p>
+    </div>
+  </header>
+
+  <!-- ───── FORMS ───── -->
+  <section class="section section--paper" style="padding-top:clamp(2rem,5vw,3.5rem)">
+    <div class="container">
+
+      <div class="form-tabs reveal" role="tablist" aria-label="Choose how to sign up">
+        <button class="form-tab active" id="tab-buddy" role="tab" aria-selected="true" aria-controls="panel-buddy">
+          Be a buddy
+        </button>
+        <button class="form-tab" id="tab-senior" role="tab" aria-selected="false" aria-controls="panel-senior">
+          Receive a buddy
+        </button>
+      </div>
+
+      <div class="form-card reveal d1">
+
+        <!-- BUDDY PANEL -->
+        <div class="form-panel active" id="panel-buddy" role="tabpanel" aria-labelledby="tab-buddy">
+          <div class="form-panel-head">
+            <span class="tag buddy">Buddy</span>
+            <h2>Sign up to be a buddy</h2>
+            <p>You'll be matched with a senior in Pleasantville.</p>
+          </div>
+          <form class="signup-form" data-role="Buddy" novalidate>
+            <div class="field">
+              <label for="b-name">Name <span class="req">*</span></label>
+              <input type="text" id="b-name" name="name" placeholder="Your name" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="b-phone">Phone <span class="req">*</span></label>
+              <input type="tel" id="b-phone" name="phone" placeholder="(914) 000-0000" autocomplete="tel" required />
+            </div>
+            <div class="field">
+              <label for="b-email">Email <span class="req">*</span></label>
+              <input type="email" id="b-email" name="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full btn-lg">Sign up to be a buddy</button>
+            <p class="form-note"><i class="fa-solid fa-lock"></i> Your info is only used to match you with a senior.</p>
+          </form>
+          <div class="form-success" id="success-buddy">
+            <div class="check"><i class="fa-solid fa-check"></i></div>
+            <h3>You're signed up</h3>
+            <p>Thank you. Once you've been matched, you'll receive your senior's name and contact information by email.</p>
+            <a href="how-it-works.html" class="btn btn-teal">How it works</a>
+          </div>
+        </div>
+
+        <!-- SENIOR PANEL -->
+        <div class="form-panel" id="panel-senior" role="tabpanel" aria-labelledby="tab-senior">
+          <div class="form-panel-head">
+            <span class="tag senior">Senior</span>
+            <h2>Sign up to receive a buddy</h2>
+            <p>You'll be matched with a buddy who will check in with you each day.</p>
+          </div>
+          <form class="signup-form" data-role="Senior" novalidate>
+            <div class="field">
+              <label for="s-name">Name <span class="req">*</span></label>
+              <input type="text" id="s-name" name="name" placeholder="Your name" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="s-phone">Phone <span class="req">*</span></label>
+              <input type="tel" id="s-phone" name="phone" placeholder="(914) 000-0000" autocomplete="tel" required />
+            </div>
+            <div class="field">
+              <label for="s-email">Email <span class="req">*</span></label>
+              <input type="email" id="s-email" name="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <button type="submit" class="btn btn-teal btn-full btn-lg">Sign up to receive a buddy</button>
+            <p class="form-note"><i class="fa-solid fa-lock"></i> Your info is only used to match you with a buddy.</p>
+          </form>
+          <div class="form-success" id="success-senior">
+            <div class="check"><i class="fa-solid fa-check"></i></div>
+            <h3>You're signed up</h3>
+            <p>Thank you. Once you've been matched, you'll be informed of who your buddy is by email.</p>
+            <a href="how-it-works.html" class="btn btn-teal">How it works</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- WHAT HAPPENS NEXT -->
+      <div class="next-steps">
+        <div class="next-step reveal"><span class="n">1</span><div><strong>You sign up</strong><span>You provide your name, phone, and email.</span></div></div>
+        <div class="next-step reveal d1"><span class="n">2</span><div><strong>You're matched</strong><span>Buddies are matched with a senior in Pleasantville.</span></div></div>
+        <div class="next-step reveal d2"><span class="n">3</span><div><strong>You receive an email</strong><span>Everyone receives their match's name and contact information.</span></div></div>
+        <div class="next-step reveal d3"><span class="n">4</span><div><strong>The daily calls begin</strong><span>Your buddy contacts you each day to remind you to stay hydrated and turn on your air conditioning.</span></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ───── FOOTER ───── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="Be A Buddy home">
+            <span class="logo-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="#fff" stroke="none"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.2" y1="5.2" x2="6.9" y2="6.9"/><line x1="17.1" y1="17.1" x2="18.8" y2="18.8"/><line x1="5.2" y1="18.8" x2="6.9" y2="17.1"/><line x1="17.1" y1="6.9" x2="18.8" y2="5.2"/></svg>
+            </span>
+            <span class="logo-text"><strong>Be A Buddy</strong><span>Pleasantville</span></span>
+          </a>
+          <p>Be A Buddy Program — Pleasantville, NY. Matching buddies with seniors to help reduce the risk of heat exhaustion.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="learn.html">Why It Matters</a>
+          <a href="how-it-works.html">How It Works</a>
+          <a href="signup.html">Sign Up</a>
+        </div>
+        <div class="footer-col">
+          <h4>In an emergency</h4>
+          <p>If a senior shows signs of heat exhaustion, call <strong style="color:#fff">911</strong> immediately.</p>
+          <a href="learn.html#signs">Know the warning signs →</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Be A Buddy Program · Pleasantville, NY</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
