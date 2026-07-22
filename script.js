@@ -132,6 +132,20 @@ document.querySelectorAll(".signup-form").forEach((form) => {
       _replyto: email,
     };
 
+    // Include emergency contacts if this form has them (Senior form)
+    const emergencyFields = {
+      "Emergency contact 1 name": "emergency1_name",
+      "Emergency contact 1 phone": "emergency1_phone",
+      "Emergency contact 2 name": "emergency2_name",
+      "Emergency contact 2 phone": "emergency2_phone",
+    };
+    for (const [label, fieldName] of Object.entries(emergencyFields)) {
+      const input = form.querySelector(`[name="${fieldName}"]`);
+      if (input && input.value.trim()) {
+        data[label] = input.value.trim();
+      }
+    }
+
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalLabel = submitBtn.innerHTML;
     submitBtn.disabled = true;

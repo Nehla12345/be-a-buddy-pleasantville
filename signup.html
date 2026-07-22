@@ -115,6 +115,27 @@
               <label for="s-email">Email <span class="req">*</span></label>
               <input type="email" id="s-email" name="email" placeholder="you@example.com" autocomplete="email" required />
             </div>
+
+            <p class="form-subhead">Emergency contacts</p>
+            <p class="form-subnote">People we can reach if we can't reach you.</p>
+
+            <div class="field">
+              <label for="s-ec1-name">Emergency contact 1 — name <span class="req">*</span></label>
+              <input type="text" id="s-ec1-name" name="emergency1_name" placeholder="Their name" required />
+            </div>
+            <div class="field">
+              <label for="s-ec1-phone">Emergency contact 1 — phone <span class="req">*</span></label>
+              <input type="tel" id="s-ec1-phone" name="emergency1_phone" placeholder="(914) 000-0000" required />
+            </div>
+            <div class="field">
+              <label for="s-ec2-name">Emergency contact 2 — name <span class="req">*</span></label>
+              <input type="text" id="s-ec2-name" name="emergency2_name" placeholder="Their name" required />
+            </div>
+            <div class="field">
+              <label for="s-ec2-phone">Emergency contact 2 — phone <span class="req">*</span></label>
+              <input type="tel" id="s-ec2-phone" name="emergency2_phone" placeholder="(914) 000-0000" required />
+            </div>
+
             <button type="submit" class="btn btn-teal btn-full btn-lg">Sign up to receive a buddy</button>
             <p class="form-note"><i class="fa-solid fa-lock"></i> Your info is only used to match you with a buddy.</p>
           </form>

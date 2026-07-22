@@ -418,6 +418,8 @@ p { color: var(--ink-soft); }
 .field textarea { resize: vertical; min-height: 96px; }
 .form-note { font-size: .9rem; color: var(--ink-soft); text-align: center; margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: .5rem; }
 .form-note i { color: var(--teal); }
+.form-subhead { font-family: var(--font-display, inherit); font-weight: 700; font-size: 1.05rem; color: var(--ink); margin: 1.6rem 0 .25rem; padding-top: 1.3rem; border-top: 1px solid var(--line, #e7ddd2); }
+.form-subnote { font-size: .88rem; color: var(--ink-soft); margin: 0 0 1.1rem; }
 
 .form-success { text-align: center; padding: 1rem 0; display: none; }
 .form-success.show { display: block; animation: fadeUp .4s var(--ease); }
