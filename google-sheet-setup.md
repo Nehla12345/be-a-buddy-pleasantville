@@ -1,7 +1,8 @@
 # Send sign-ups to a Google Sheet
 
-This gives you a live, organized spreadsheet with every sign-up — name, phone,
-email, and both emergency contacts — automatically. It runs **alongside** the
+This gives you a live, organized spreadsheet of every sign-up, automatically.
+It sorts people into two tabs: **Volunteers (Buddies)** and **Seniors** — the
+Seniors tab also includes both emergency contacts. It runs **alongside** the
 email; the email keeps working exactly as before.
 
 It's free and takes about 5 minutes. You do this once.
@@ -12,7 +13,8 @@ It's free and takes about 5 minutes. You do this once.
 
 1. Go to <https://sheets.google.com> and create a **Blank** spreadsheet.
 2. Name it something like **Be A Buddy Sign-ups**.
-3. Leave it empty — the script fills in the header row for you the first time.
+3. Leave it empty — the script creates the two tabs and their header rows
+   for you the first time someone signs up.
 
 ## Step 2 — Add the script
 
@@ -63,13 +65,21 @@ spreadsheet within a few seconds, and the email will still arrive too.
 Paste this whole block into the Apps Script editor in Step 2.
 
 ```javascript
-// Be A Buddy — appends each website sign-up as a row in this spreadsheet.
+// Be A Buddy — files each website sign-up into the right tab of this
+// spreadsheet: volunteers (buddies) go in one tab, seniors in another.
 
-// The columns, in order. Left side = spreadsheet header, right side = the
-// field name coming from the website.
-var COLUMNS = [
+// Columns for the VOLUNTEERS (buddies) tab.
+// Left side = spreadsheet header, right side = field name from the website.
+var BUDDY_COLUMNS = [
+  ["Received", "time"],
+  ["Name",     "name"],
+  ["Phone",    "phone"],
+  ["Email",    "email"],
+];
+
+// Columns for the SENIORS tab (includes the emergency contacts).
+var SENIOR_COLUMNS = [
   ["Received",                  "time"],
-  ["Role",                      "role"],
   ["Name",                      "name"],
   ["Phone",                     "phone"],
   ["Email",                     "email"],
@@ -82,16 +92,23 @@ var COLUMNS = [
 function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
 
-    // Write the header row once, the first time.
+    // Pick the tab and columns based on who signed up.
+    var isSenior = (data.role === "Senior");
+    var tabName  = isSenior ? "Seniors" : "Volunteers (Buddies)";
+    var columns  = isSenior ? SENIOR_COLUMNS : BUDDY_COLUMNS;
+
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName(tabName) || ss.insertSheet(tabName);
+
+    // Write the header row once, the first time this tab is used.
     if (sheet.getLastRow() === 0) {
-      sheet.appendRow(COLUMNS.map(function (c) { return c[0]; }));
-      sheet.getRange(1, 1, 1, COLUMNS.length).setFontWeight("bold");
+      sheet.appendRow(columns.map(function (c) { return c[0]; }));
+      sheet.getRange(1, 1, 1, columns.length).setFontWeight("bold");
       sheet.setFrozenRows(1);
     }
 
-    var row = COLUMNS.map(function (c) { return data[c[1]] || ""; });
+    var row = columns.map(function (c) { return data[c[1]] || ""; });
     sheet.appendRow(row);
 
     return ContentService
