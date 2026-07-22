@@ -20,6 +20,18 @@
    ------------------------------------------------------------------- */
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpqgkpkk";
 
+/* -------------------------------------------------------------------
+   SPREADSHEET SETUP  (this is the "also put sign-ups in a spreadsheet" part)
+   -------------------------------------------------------------------
+   Sign-ups are ALSO added as a row in a Google Sheet, so you have an
+   organized list of every name, phone, email, and emergency contact.
+
+   To turn this on, follow the steps in google-sheet-setup.md, then paste
+   the Web App URL it gives you between the quotes below. Leave it as the
+   empty string "" to skip the spreadsheet (email still works either way).
+   ------------------------------------------------------------------- */
+const SHEETS_ENDPOINT = ""; // e.g. "https://script.google.com/macros/s/AKfy.../exec"
+
 /* ===================================================================
    NAV — scroll shadow + mobile menu
    =================================================================== */
@@ -153,6 +165,16 @@ document.querySelectorAll(".signup-form").forEach((form) => {
 
     // Keep a local backup so no sign-up is ever lost
     saveLocally(data);
+
+    // Also add a row to the Google Sheet (best-effort; never blocks email).
+    // Uses text/plain so the browser doesn't send a CORS preflight request.
+    if (SHEETS_ENDPOINT) {
+      fetch(SHEETS_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(data),
+      }).catch((err) => console.error("Sheet append error:", err));
+    }
 
     const showSuccess = () => {
       const successId = role === "Buddy" ? "success-buddy" : "success-senior";
